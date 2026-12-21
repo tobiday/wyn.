@@ -19,7 +19,7 @@ const appError = byId('app-error');
 // CHRISTMAS MP3 PLAYER
 // ======================================
 
-const backgroundMusic = new Audio(new URL('./audio/christmas.mp3', import.meta.url).href);
+const backgroundMusic = new Audio(new URL('./christmas.mp3', import.meta.url).href);
 
 backgroundMusic.loop = true;
 backgroundMusic.preload = 'auto';
@@ -63,13 +63,13 @@ function getMusicErrorMessage(error = null) {
       case MediaError.MEDIA_ERR_ABORTED:
         return 'Việc tải nhạc đã bị gián đoạn. Hãy nhấn nút âm thanh để thử lại.';
       case MediaError.MEDIA_ERR_NETWORK:
-        return 'Không tải được file nhạc. Hãy kiểm tra kết nối và đường dẫn audio/christmas.mp3.';
+        return 'Không tải được file nhạc. Hãy kiểm tra kết nối và file christmas.mp3 ở thư mục gốc.';
       case MediaError.MEDIA_ERR_DECODE:
         return 'File MP3 tải được nhưng trình duyệt không giải mã được.';
       case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED:
-        return 'Không tìm thấy hoặc không hỗ trợ file audio/christmas.mp3. Hãy kiểm tra tên file và định dạng MP3.';
+        return 'Không tìm thấy hoặc không hỗ trợ file christmas.mp3. Hãy kiểm tra tên file và định dạng MP3.';
       default:
-        return 'Không thể tải hoặc phát nhạc. Hãy kiểm tra file audio/christmas.mp3.';
+        return 'Không thể tải hoặc phát nhạc. Hãy kiểm tra file christmas.mp3.';
     }
   }
 
@@ -77,7 +77,7 @@ function getMusicErrorMessage(error = null) {
     return 'Trình duyệt không hỗ trợ file nhạc này. Hãy kiểm tra định dạng MP3.';
   }
 
-  return 'Không thể phát nhạc. Hãy kiểm tra file audio/christmas.mp3 rồi thử lại.';
+  return 'Không thể phát nhạc. Hãy kiểm tra file christmas.mp3 rồi thử lại.';
 }
 
 function reportMusicError(error = null) {
