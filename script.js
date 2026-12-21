@@ -124,7 +124,7 @@ function playBloomingLoveFinale() {
 
   const layer = byId('blooming-finale');
   if (!layer) {
-    openLetter({ compact: true });
+    openLetter();
     return;
   }
 
@@ -179,7 +179,7 @@ function playBloomingLoveFinale() {
   // Once the floral curtain has filled the frame, reveal the vintage letter
   // underneath it, then dissolve the flowers to create a soft hand-off.
   bloomOpenTimer = window.setTimeout(() => {
-    openLetter({ compact: true });
+    openLetter();
     layer.classList.add('is-clearing');
     bloomCleanupTimer = window.setTimeout(() => {
       layer.classList.remove('is-blooming', 'is-clearing');
@@ -201,9 +201,8 @@ function personalizeLetter() {
 }
 
 
-function openLetter({ compact = false } = {}) {
+function openLetter() {
   if (!world || letterOpen) return;
-  letterOverlay.classList.toggle('compact-finale', compact);
 
   hideToast();
 
@@ -249,7 +248,7 @@ function closeLetter() {
   if (!letterOpen) return;
   window.clearTimeout(revealTimer);
   letterOpen = false;
-  letterOverlay.classList.remove('revealed', 'open', 'compact-finale');
+  letterOverlay.classList.remove('revealed', 'open');
   letterOverlay.setAttribute('aria-hidden', 'true');
   world?.resume();
   openLetterButton.focus({ preventScroll: true });
