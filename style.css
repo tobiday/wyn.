@@ -743,19 +743,6 @@ body.gallery-active { overflow: hidden; }
   .blooming-finale.is-clearing { transition-duration: .01ms; }
 }
 
-/* Compact presentation when the letter is revealed by the floral finale. */
-.letter-overlay.compact-finale .letter {
-  width: min(520px, calc(100vw - 34px));
-  max-height: min(78svh, 720px);
-}
-.letter-overlay.compact-finale .letter-inner {
-  padding: 30px clamp(22px, 4vw, 46px) 25px;
-}
-@media (max-width: 650px) {
-  .letter-overlay.compact-finale .letter-inner { padding: 28px 22px 22px; }
-}
-
-
 /* =============================================
    VINTAGE LOVE LETTER — AGED PAPER & WAX SEAL
    Scoped to .vintage-letter; preserves the existing
@@ -892,9 +879,6 @@ body.gallery-active { overflow: hidden; }
   color: #765b48;
 }
 .vintage-letter .letter-close:hover { color: #9b3f49; }
-.letter-overlay.compact-finale .vintage-letter {
-  max-height: min(78svh, 760px);
-}
 @media (max-width: 650px) {
   .vintage-letter .letter-inner { padding: 34px 25px 28px; }
   .vintage-letter .letter-body { font-size: 16px; line-height: 1.65; }
