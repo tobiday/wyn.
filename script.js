@@ -9,6 +9,7 @@ const sceneElement = byId('scene');
 const intro = byId('intro');
 const enterButton = byId('enter');
 const letterOverlay = byId('letter-overlay');
+const finaleMessage = byId('finale-message');
 const openLetterButton = byId('open-letter');
 const soundButton = byId('sound-toggle');
 const volumeSlider = byId('volume-slider');
@@ -117,6 +118,7 @@ setSoundState(false);
 let bloomingStarted = false;
 let bloomOpenTimer = 0;
 let bloomCleanupTimer = 0;
+let bloomMessageTimer = 0;
 
 function playBloomingLoveFinale() {
   if (bloomingStarted || letterOpen) return;
@@ -129,6 +131,8 @@ function playBloomingLoveFinale() {
   }
 
   hideToast();
+  finaleMessage?.classList.remove('visible');
+  finaleMessage?.setAttribute('aria-hidden', 'true');
   layer.replaceChildren();
   layer.classList.remove('is-clearing');
   layer.setAttribute('aria-hidden', 'false');
@@ -175,10 +179,16 @@ function playBloomingLoveFinale() {
 
   // Start animation on the next frame so the browser records initial positions.
   requestAnimationFrame(() => layer.classList.add('is-blooming'));
+  bloomMessageTimer = window.setTimeout(() => {
+    finaleMessage?.classList.add('visible');
+    finaleMessage?.setAttribute('aria-hidden', 'false');
+  }, 2050);
 
   // Once the floral curtain has filled the frame, reveal the vintage letter
   // underneath it, then dissolve the flowers to create a soft hand-off.
   bloomOpenTimer = window.setTimeout(() => {
+    finaleMessage?.classList.remove('visible');
+    finaleMessage?.setAttribute('aria-hidden', 'true');
     openLetter();
     layer.classList.add('is-clearing');
     bloomCleanupTimer = window.setTimeout(() => {
@@ -298,7 +308,8 @@ world = createWorld(
       console.warn('Finale sparkle unavailable:', error);
     }
     playBloomingLoveFinale();
-  }
+  },
+  () => audio.getFrequencyBands()
 );
 } catch (error) {
   handleWorldError(error);
@@ -328,12 +339,16 @@ enterButton.addEventListener('click', async () => {
   if (!world || experienceEntered) return;
   experienceEntered = true;
   enterButton.disabled = true;
+  const analysisSetup = audio.connectMediaElement(backgroundMusic).catch((error) => {
+    console.error('Music analysis could not be initialized:', error);
+    return false;
+  });
   const musicPlayback = playBackgroundMusic();
   intro.classList.add('hidden');
   world.enter();
   openLetterButton.classList.add('visible');
   byId('open-gallery').classList.add('visible');
-  await musicPlayback;
+  await Promise.all([analysisSetup, musicPlayback]);
 });
 
 openLetterButton.addEventListener('click', openLetter);
@@ -367,6 +382,7 @@ window.addEventListener('pagehide', (event) => {
   if (event.persisted) return;
   window.clearTimeout(bloomOpenTimer);
   window.clearTimeout(bloomCleanupTimer);
+  window.clearTimeout(bloomMessageTimer);
   gallery.destroy();
   audio.dispose();
   world?.dispose();
