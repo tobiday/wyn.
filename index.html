@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06101d">
+  <meta name="description" content="A little Christmas world, made with love.">
+  <title>Giáng sinh an lành</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="experience">
+    <div id="scene" aria-label="Thế giới Giáng Sinh 3D"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="brand" aria-label="Christmas Dreamscape">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>GIÁNG SINH<br><b>AN LÀNH</b></span>
+    </header>
+
+    <div class="top-controls">
+      <button id="sound-toggle" class="quiet-btn" type="button" aria-label="Bật nhạc nền" aria-pressed="false">
+        ♫ 
+      </button>
+      <label class="volume-control" for="volume-slider">
+        <span>VOL</span>
+        <input id="volume-slider" type="range" min="0" max="100" value="35" aria-label="Âm lượng">
+      </label>
+    </div>
+
+    <section id="intro" class="intro" aria-labelledby="intro-title">
+      <div class="intro-content">
+        <p class="eyebrow">- 25 . 12 . 2026 -</p>
+        <h1 id="intro-title">MERRY<br><i>CHRISTMAS</i></h1>
+        <p class="intro-copy"> ❤ Send to Thúy Quỳnh  ❤ </p>
+        <button id="enter" class="gold-button" type="button">OPEN GIFT</button>
+      </div>
+    </section>
+
+    <div class="world-caption" id="world-caption">✦ From tobi with love ✦</div>
+
+    <nav class="experience-actions" aria-label="Christmas experiences">
+      <button id="open-gallery" class="gallery-cta" type="button" aria-haspopup="dialog" aria-controls="gallery-overlay">
+        OUR MEMORIES
+      </button>
+      <button id="open-letter" class="letter-cta" type="button" aria-haspopup="dialog" aria-controls="letter-overlay">
+        THƯ GỬI WYN <span aria-hidden="true">✉</span>
+      </button>
+    </nav>
+
+    <!-- Cinematic photo album. Images are supplied by the site owner later. -->
+    <section id="gallery-overlay" class="gallery-overlay" aria-hidden="true" aria-labelledby="gallery-title">
+      <div class="gallery-shell" role="dialog" aria-modal="true" aria-label="Our memories photo album">
+        <header class="gallery-header">
+          <div>
+            <p class="gallery-eyebrow">A COLLECTION OF LITTLE MOMENTS</p>
+            <h2 id="gallery-title">Our <i>Memories</i></h2>
+            <p class="gallery-description">Every picture holds a little piece of us.</p>
+          </div>
+          <button id="gallery-close" class="gallery-close" type="button" aria-label="Đóng album">×</button>
+        </header>
+        <div class="gallery-divider" aria-hidden="true"><span>✧</span></div>
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+        <footer class="gallery-footer">MADE WITH LOVE <span>✦</span> CHRISTMAS 2026</footer>
+      </div>
+    </section>
+
+    <!-- Full-screen image viewer, layered above the album. -->
+    <section id="photo-viewer" class="photo-viewer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo viewer">
+      <button id="viewer-close" class="viewer-close" type="button" aria-label="Đóng ảnh">×</button>
+      <button id="viewer-prev" class="viewer-arrow viewer-prev" type="button" aria-label="Ảnh trước">‹</button>
+      <figure class="viewer-content">
+        <div class="viewer-image-wrap" id="viewer-image-wrap">
+          <img id="viewer-image" alt="" draggable="false">
+          <span class="viewer-image-fallback" aria-hidden="true">✧</span>
+        </div>
+        <figcaption class="viewer-caption">
+          <span id="viewer-counter" class="viewer-counter"></span>
+          <h3 id="viewer-title"></h3>
+          <p id="viewer-description"></p>
+        </figcaption>
+      </figure>
+      <button id="viewer-next" class="viewer-arrow viewer-next" type="button" aria-label="Ảnh tiếp theo">›</button>
+      <div class="viewer-bottom">A LITTLE PIECE OF OUR STORY</div>
+    </section>
+
+    <!-- Decorative floral transition used by The Blooming Love Finale. -->
+    <div id="blooming-finale" class="blooming-finale" aria-hidden="true"></div>
+
+    <!-- Christmas letter -->
+    <section id="letter-overlay" class="letter-overlay" aria-hidden="true" aria-label="Christmas letter">
+      <div class="envelope-scene" aria-hidden="true">
+        <div class="envelope">
+          <div class="env-back"></div><div class="env-paper"></div>
+          <div class="env-left"></div><div class="env-right"></div>
+          <div class="env-bottom"></div><div class="env-flap"></div>
+          <div class="wax-seal" aria-hidden="true">♥</div>
+        </div>
+      </div>
+      <article class="letter vintage-letter" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+        <button class="letter-close" id="letter-close" type="button" aria-label="Đóng thư">×</button>
+        <div class="letter-inner">
+          <div class="letter-topline">A VINTAGE LOVE LETTER · 25 DECEMBER 2026</div>
+          <div class="letter-sprig" aria-hidden="true">❦</div>
+          <p class="letter-kicker">25.12.2026</p>
+          <h2 id="letter-title">Merry Christmas,<br><i>My Love</i></h2>
+          <div class="gold-rule"></div>
+          <p class="recipient">Gửi <span id="recipient-name">Wyn thân mến!</span>,</p>
+          <div class="letter-body">
+            <p class="reveal-line">Chúc em một mùa Giáng Sinh an lành và hạnh phúc!</p>
+            <p class="reveal-line">Mong rằng mùa đông này sẽ mang đến thật nhiều niềm vui, những khoảnh khắc ấm áp và những điều tốt đẹp nhất.</p>
+            <p class="reveal-line">Dù năm qua có những ngày nắng hay mưa, mong em luôn giữ được niềm tin, sự dịu dàng và ánh sáng trong trái tim mình.</p>
+            <p class="reveal-line english">Warmest wishes to the one who holds my heart!</p>
+          </div>
+          <div class="signature"><span>With love,</span><strong id="sender-name">Tobi</strong></div>
+          <div class="letter-bottom">SEALED WITH LOVE <span aria-hidden="true">♥</span></div>
+        </div>
+      </article>
+      <div class="letter-actions">
+        <button id="replay-letter" class="quiet-btn" type="button">↻ READ AGAIN</button>
+        <button id="close-letter-bottom" class="quiet-btn" type="button">CLOSE ✕</button>
+      </div>
+    </section>
+
+    <aside id="gift-toast" class="gift-toast" aria-live="polite" aria-atomic="true">
+      <button id="toast-close" type="button" aria-label="Đóng thông báo">×</button>
+      <small>A LITTLE CHRISTMAS SURPRISE</small>
+      <h3 id="toast-title"></h3>
+      <p id="toast-text"></p>
+    </aside>
+
+    <div id="app-error" class="app-error" role="alert" hidden></div>
+  </main>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
