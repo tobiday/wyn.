@@ -14,6 +14,11 @@ export class ChristmasAudio {
     this.volume = 0.35;
     this.wind = null;
     this.windGain = null;
+    this.mediaElement = null;
+    this.mediaSource = null;
+    this.analyser = null;
+    this.frequencyData = null;
+    this.frequencyBands = { bass: 0, mid: 0, high: 0, peak: 0 };
     this.notes = [
       [659.25, 783.99, 987.77], [587.33, 739.99, 880],
       [523.25, 659.25, 783.99], [587.33, 698.46, 880],
@@ -41,6 +46,63 @@ export class ChristmasAudio {
     this.sfx.connect(this.master);
     this.master.connect(this.ctx.destination);
     await this.ctx.resume();
+  }
+
+  async connectMediaElement(element) {
+    if (this.mediaElement && this.mediaElement !== element) {
+      throw new Error('ChristmasAudio is already connected to another media element.');
+    }
+
+    await this.init();
+    if (this.mediaSource) return;
+
+    const source = this.ctx.createMediaElementSource(element);
+    const analyser = this.ctx.createAnalyser();
+    analyser.fftSize = 512;
+    analyser.smoothingTimeConstant = 0.82;
+    source.connect(analyser);
+    analyser.connect(this.ctx.destination);
+
+    this.mediaElement = element;
+    this.mediaSource = source;
+    this.analyser = analyser;
+    this.frequencyData = new Uint8Array(analyser.frequencyBinCount);
+  }
+
+  getFrequencyBands() {
+    const bands = this.frequencyBands;
+    if (!this.analyser || !this.frequencyData || this.ctx.state !== 'running') {
+      bands.bass = 0;
+      bands.mid = 0;
+      bands.high = 0;
+      bands.peak = 0;
+      return bands;
+    }
+
+    this.analyser.getByteFrequencyData(this.frequencyData);
+
+    const binWidth = this.ctx.sampleRate / this.analyser.fftSize;
+    const bassEnd = Math.min(this.frequencyData.length, Math.ceil(250 / binWidth));
+    const midEnd = Math.min(this.frequencyData.length, Math.ceil(2000 / binWidth));
+    const highEnd = Math.min(this.frequencyData.length, Math.ceil(10000 / binWidth));
+    let bassTotal = 0;
+    let midTotal = 0;
+    let highTotal = 0;
+    let peak = 0;
+
+    for (let index = 0; index < highEnd; index += 1) {
+      const value = this.frequencyData[index];
+      if (index < bassEnd) bassTotal += value;
+      else if (index < midEnd) midTotal += value;
+      else highTotal += value;
+      if (value > peak) peak = value;
+    }
+
+    bands.bass = bassTotal / Math.max(1, bassEnd) / 255;
+    bands.mid = midTotal / Math.max(1, midEnd - bassEnd) / 255;
+    bands.high = highTotal / Math.max(1, highEnd - midEnd) / 255;
+    bands.peak = peak / 255;
+    return bands;
   }
 
   setVolume(value) {
@@ -169,6 +231,16 @@ export class ChristmasAudio {
 
   async dispose() {
     await this.pause();
+    if (this.mediaSource) {
+      this.mediaSource.disconnect();
+      this.mediaSource = null;
+      this.mediaElement = null;
+    }
+    if (this.analyser) {
+      this.analyser.disconnect();
+      this.analyser = null;
+      this.frequencyData = null;
+    }
     if (this.wind) {
       try { this.wind.stop(); } catch (_) { /* already stopped */ }
       this.wind.disconnect();
