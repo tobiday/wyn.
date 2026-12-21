@@ -58,6 +58,7 @@ export function initGallery({
       button.className = `gallery-item gallery-item-${(index % 5) + 1}`;
       button.type = 'button';
       button.dataset.index = String(index);
+      button.style.setProperty('--item-index', String(index));
       button.setAttribute('aria-label', `Mở ảnh ${index + 1}: ${photo.title}`);
 
       const image = document.createElement('img');
